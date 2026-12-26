@@ -276,3 +276,86 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .background-layer { animation: none; }
 }
+
+/* Keep the floral backdrop, with the invitation content flowing as one page. */
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.invitation-shell {
+  width: min(100vw, 760px);
+  height: auto;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: visible;
+  padding: 18px clamp(12px, 3vw, 24px);
+}
+
+.hero-section,
+.invite-section,
+.events-section,
+.footer-section {
+  position: relative;
+  inset: auto;
+  display: flex;
+  width: 100%;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.hero-section {
+  min-height: 190px;
+  padding: 20px 12px 12px;
+}
+
+.hero-section h1 {
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  line-height: 1.02;
+}
+
+.hero-date { margin-top: 10px; }
+
+.invite-section {
+  min-height: 0;
+  padding: 10px 12px 14px;
+}
+
+.invite-section h2 { font-size: clamp(1.65rem, 5vw, 2.25rem); }
+.body-copy { font-size: clamp(1.05rem, 2.6vw, 1.35rem); }
+.celebration-note { margin-top: 8px; font-size: 1.1rem; }
+
+.events-section {
+  justify-content: center;
+  padding: 12px 8px;
+}
+
+.event-card {
+  margin: 5px 0;
+  padding: 9px 12px;
+}
+
+.footer-section { min-height: 0; padding: 12px 10px 8px; }
+.footer-section h3 { margin-bottom: 6px; }
+.footer-section > p:not(.footer-label) { margin: 0; }
+
+@media (max-width: 560px) {
+  .invitation-shell {
+    width: 94vw;
+    height: auto;
+    min-height: 96svh;
+    margin: 2svh auto;
+    padding: 12px 8px;
+  }
+  .hero-section, .invite-section, .events-section, .footer-section {
+    inset: auto;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+  .hero-section { min-height: 150px; }
+  .hero-section h1 { font-size: clamp(2.5rem, 11vw, 3.6rem); }
+  .events-section { justify-content: center; }
+}
